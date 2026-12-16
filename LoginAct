@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Login Form</title>
+    </head>
+    <body>
+       <form id="LoginForm">
+        <div>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        <br>
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <br>
+        <button type="submit">Login</button>
+       </form>
+
+       <p id="errorMessage"></p>
+       <p id="attemptsDisplay">Attempts left: 3</p>
+
+       <script>
+        const form = document.getElementById('LoginForm');
+        const errorMessage = document.getElementById('errorMessage');
+        const attemptsDisplay = document.getElementById('attemptsDisplay');
+        let attemptsLeft = 3;
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // my credentialsssss
+            const validUsername = 'maui123';
+            const validPassword = 'sleeves1019';
+
+            if (username === validUsername && password === validPassword) {
+                alert('Login successful!');
+                errorMessage.textContent = '';
+                attemptsLeft = 3; // Reset attempts once login is successful
+                attemptsDisplay.textContent = `Attempts left: ${attemptsLeft}`;
+            } else {
+                attemptsLeft--;
+                errorMessage.textContent = 'Invalid credentials.';
+                attemptsDisplay.textContent = `Attempts left: ${attemptsLeft}`;
+
+                if (attemptsLeft <= 0) {
+                    errorMessage.textContent = 'You have been locked out due to too many failed attempts.';
+                    form.querySelector('button[type="submit"]').disabled = true;
+                }
+                
+            }
+        });
+        </script>
+    </body>
+</html>
