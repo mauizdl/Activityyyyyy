@@ -45,7 +45,7 @@
                 attemptsDisplay.textContent = `Attempts left: ${attemptsLeft}`;
             } else {
                 attemptsLeft--;
-                errorMessage.textContent = 'Invalid credentials.';
+                errorMessage.textContent = 'Invalid credential.';
                 attemptsDisplay.textContent = `Attempts left: ${attemptsLeft}`;
 
                 if (attemptsLeft <= 0) {
